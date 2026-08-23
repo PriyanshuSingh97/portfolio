@@ -132,7 +132,7 @@ document.addEventListener("DOMContentLoaded", function () {
       e.preventDefault();
       const formData = new FormData(form);
 
-      fetch("https://formspree.io/f/mblkgbpe", {
+      fetch("https://formspree.io/f/xrpzokla", {
         method: "POST",
         body: formData,
         headers: {
