@@ -3,23 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Priyanshu Singh | Portfolio</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link rel="stylesheet" href="style.css" />
+  <title>Priyanshu Singh | Web Developer Portfolio</title>
+  <meta name="description" content="Priyanshu Singh — Programmer and full-stack web developer. Projects, skills, experience and contact." />
+  <meta name="theme-color" content="#f5f6f8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-d45mdD3geGx1/eP/z8OqU4QpSvzHZ9Eq42oWxhTnMME='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'" />
+  <script>
+    // Runs before the page paints so there's no light/dark flash.
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) { /* storage blocked */ }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      root.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f5bff'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3EPS%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Priyanshu Singh | Web Developer Portfolio" />
+  <meta property="og:description" content="Full-stack web developer from Delhi. Projects, skills, experience and contact." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"></div>
 
-<nav class="navbar">
-  <div class="nav-left">
-    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
-      <i class="fas fa-bars"></i>
-    </button>
-    <div class="nav-brand">Priyanshu Singh</div>
-  </div>
+<header>
+  <nav class="navbar" aria-label="Primary">
+    <a href="#hero" class="nav-brand" aria-label="Priyanshu Singh, back to top">
+      <span class="brand-mark" aria-hidden="true">PS</span>
+      <span>Priyanshu Singh</span>
+    </a>
 
-  <div class="nav-center">
-    <ul id="nav-ul">
-      <li><a href="#hero">Home</a></li>
+    <ul id="nav-ul" class="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -27,284 +50,420 @@
       <li><a href="#experience">Experience</a></li>
       <li><a href="#certifications">Certifications</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li class="nav-indicator" aria-hidden="true"></li>
     </ul>
-  </div>
 
-  <div class="nav-right">
-    <div class="mode-toggle">
-      <label class="switch">
-        <input type="checkbox" id="toggle-mode" />
-        <span class="slider"></span>
-      </label>
+    <div class="nav-actions">
+      <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+        <i class="fas fa-moon" aria-hidden="true"></i>
+        <i class="fas fa-sun" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="icon-btn hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-ul">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+        <i class="fas fa-xmark" aria-hidden="true"></i>
+      </button>
     </div>
-  </div>
-</nav>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
 
 <section id="hero">
-  <div class="hero-content">
-    <h1>Hello, I'm <span class="typing">Priyanshu Singh</span></h1>
-    <p>Programmer | Web Developer | BCA Graduate</p>
-    <div class="hero-btns">
-      <a href="#projects" class="btn btn-outline">View Projects</a>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="status-pill reveal"><span class="status-dot" aria-hidden="true"></span>Open to full-time roles</div>
+      <h1 class="hero-title reveal" style="--d:.08s">Hi, I&apos;m <span class="name">Priyanshu Singh</span></h1>
+      <p class="hero-role reveal" style="--d:.16s">
+        <span class="sr-only">Programmer, Full-Stack Web Developer, BCA Graduate</span>
+        <span class="typing" data-roles='["Programmer","Full-Stack Web Developer","BCA Graduate"]' aria-hidden="true">Programmer</span><span class="caret" aria-hidden="true"></span>
+      </p>
+      <p class="hero-desc reveal" style="--d:.24s">I build fast, responsive web apps end to end — from Node.js and MongoDB backends to clean, accessible interfaces.</p>
+      <div class="hero-btns reveal" style="--d:.32s">
+        <a href="#projects" class="btn">View Projects <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+      <div class="hero-social reveal" style="--d:.4s">
+        <a class="icon-btn" href="https://linkedin.com/in/priyanshu-singh-747725355" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+        <a class="icon-btn" href="mailto:priyanshusingh.corp@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        <a class="icon-btn" href="tel:+918700638137" aria-label="Phone"><i class="fas fa-phone" aria-hidden="true"></i></a>
+        <a class="icon-btn" href="https://wa.me/918700638137/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+      </div>
+    </div>
+
+    <div class="code-window reveal" style="--d:.2s" aria-label="Developer profile as a code snippet">
+      <div class="code-bar" aria-hidden="true"><span></span><span></span><span></span><span class="file">priyanshu.js</span></div>
+      <pre class="code-body"><code><span class="code-line" style="--i:0"><span class="tk-key">const</span> <span class="tk-var">developer</span> <span class="tk-punc">= {</span></span><span class="code-line" style="--i:1">  <span class="tk-prop">name</span><span class="tk-punc">:</span> <span class="tk-str">"Priyanshu Singh"</span><span class="tk-punc">,</span></span><span class="code-line" style="--i:2">  <span class="tk-prop">role</span><span class="tk-punc">:</span> <span class="tk-str">"Web Developer"</span><span class="tk-punc">,</span></span><span class="code-line" style="--i:3">  <span class="tk-prop">stack</span><span class="tk-punc">: [</span><span class="tk-str">"Node.js"</span><span class="tk-punc">,</span> <span class="tk-str">"Express"</span><span class="tk-punc">,</span> <span class="tk-str">"MongoDB"</span><span class="tk-punc">],</span></span><span class="code-line" style="--i:4">  <span class="tk-prop">languages</span><span class="tk-punc">: [</span><span class="tk-str">"JS"</span><span class="tk-punc">,</span> <span class="tk-str">"Python"</span><span class="tk-punc">,</span> <span class="tk-str">"Java"</span><span class="tk-punc">],</span></span><span class="code-line" style="--i:5">  <span class="tk-prop">degree</span><span class="tk-punc">:</span> <span class="tk-str">"BCA, GGSIPU"</span><span class="tk-punc">,</span></span><span class="code-line" style="--i:6">  <span class="tk-prop">location</span><span class="tk-punc">:</span> <span class="tk-str">"Delhi, India"</span><span class="tk-punc">,</span></span><span class="code-line" style="--i:7">  <span class="tk-prop">openToWork</span><span class="tk-punc">:</span> <span class="tk-bool">true</span></span><span class="code-line" style="--i:8"><span class="tk-punc">};</span></span></code></pre>
     </div>
   </div>
+  <a href="#about" class="scroll-cue" aria-label="Scroll to About section"><span class="mouse" aria-hidden="true"></span>Scroll</a>
 </section>
 
 <section id="about" class="section">
-  <h2>About Me</h2>
   <div class="about-wrapper">
-    <img src="images/Priyanshu Singh.jpeg" alt="A portrait of Priyanshu Singh" class="profile-img">
+    <div class="profile-frame reveal" data-fallback>
+      <img src="images/Priyanshu%20Singh.jpeg" alt="Portrait of Priyanshu Singh" class="profile-img" width="800" height="1000" decoding="async" />
+      <div class="profile-fallback" aria-hidden="true">PS</div>
+    </div>
     <div class="about-text">
-      <p>
-        Experienced in building full-stack web solutions and working with cross-functional teams to deliver high-impact results. Committed to continuous learning and contributing to innovative, fast-paced environments while growing within forward-thinking teams.
-      </p>
-      <div class="about-social">
-        <a href="https://linkedin.com/in/priyanshu-singh-747725355" target="_blank" rel="noopener noreferrer">
-          <i class="fab fa-linkedin"></i>
-        </a>
-        <a href="tel:+918700638137">
-          <i class="fas fa-phone-alt icon-lg"></i>
-        </a>
-        <a href="mailto:priyanshusingh.corp@gmail.com">
-          <i class="fas fa-envelope"></i>
-        </a>
+      <div class="section-head reveal">
+        <span class="eyebrow">About me</span>
+        <h2>Building full-stack solutions that ship</h2>
+      </div>
+      <p class="reveal">Experienced in building <strong>full-stack web solutions</strong> and working with cross-functional teams to deliver high-impact results. Committed to continuous learning and contributing to innovative, fast-paced environments while growing within forward-thinking teams.</p>
+      <ul class="fact-list" data-stagger>
+        <li><i class="fas fa-graduation-cap" aria-hidden="true"></i>BCA · 8.07 CGPA</li>
+        <li><i class="fas fa-code" aria-hidden="true"></i>8 live projects</li>
+        <li><i class="fas fa-briefcase" aria-hidden="true"></i>2 work experiences</li>
+      </ul>
+      <div class="resume-buttons reveal">
+        <a href="Priyanshu%20Singh%20Resume.pdf" class="btn" download><i class="fas fa-download" aria-hidden="true"></i> Download Resume</a>
+        <a href="#contact" class="btn btn-ghost">Let&apos;s talk</a>
       </div>
     </div>
   </div>
 </section>
 
 <section id="education" class="section">
-  <h2>Education</h2>
-  <div class="edu-grid">
-    <div class="edu-card">
-      <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
-      <h3>BCA</h3>
-      <p>Guru Gobind Singh Indraprastha University (2021–2024)</p>
-      <p class="edu-detail">CGPA: 8.07</p>
-    </div>
-    <div class="edu-card">
-      <div class="edu-icon"><i class="fas fa-school"></i></div>
-      <h3>Class 12</h3>
-      <p>CBSE (2020–2021)</p>
-      <p class="edu-detail">Commerce with Maths – 73.66%</p>
-    </div>
-    <div class="edu-card">
-      <div class="edu-icon"><i class="fas fa-book"></i></div>
-      <h3>Class 10</h3>
-      <p>CBSE (2018–2019)</p>
-      <p class="edu-detail">All Subjects – 68.16%</p>
-    </div>
+  <div class="section-head reveal">
+    <span class="eyebrow">Education</span>
+    <h2>Academic journey</h2>
+  </div>
+  <div class="timeline">
+    <span class="timeline-fill" aria-hidden="true"></span>
+    <article class="t-item card reveal">
+      <div class="t-head"><h3>Bachelor of Computer Applications</h3><span class="t-date">2021 – 2024</span></div>
+      <p class="t-sub">Guru Gobind Singh Indraprastha University</p>
+      <span class="t-score"><i class="fas fa-award" aria-hidden="true"></i>CGPA: 8.07</span>
+    </article>
+    <article class="t-item card reveal">
+      <div class="t-head"><h3>Class 12 — Commerce with Maths</h3><span class="t-date">2020 – 2021</span></div>
+      <p class="t-sub">CBSE</p>
+      <span class="t-score"><i class="fas fa-award" aria-hidden="true"></i>73.66%</span>
+    </article>
+    <article class="t-item card reveal">
+      <div class="t-head"><h3>Class 10 — All Subjects</h3><span class="t-date">2018 – 2019</span></div>
+      <p class="t-sub">CBSE</p>
+      <span class="t-score"><i class="fas fa-award" aria-hidden="true"></i>68.16%</span>
+    </article>
   </div>
 </section>
 
 <section id="skills" class="section">
-  <h2>Technical Skills</h2>
-  <div class="skills-grid">
-    <div class="skill-card"><i class="fab fa-python"></i><span>Python</span></div>
-    <div class="skill-card"><i class="fab fa-java"></i><span>Java</span></div>
-    <div class="skill-card"><i class="fas fa-cube"></i><span>C</span></div>
-    <div class="skill-card"><i class="fas fa-cubes"></i><span>C++</span></div>
-    <div class="skill-card"><i class="fab fa-html5"></i><span>HTML</span></div>
-    <div class="skill-card"><i class="fab fa-css3-alt"></i><span>CSS</span></div>
-    <div class="skill-card"><i class="fab fa-js"></i><span>JavaScript</span></div>
-    <div class="skill-card"><i class="fab fa-node-js"></i><span>Node.js</span></div>
-    <div class="skill-card"><i class="fas fa-server"></i><span>Express.js</span></div>
-    <div class="skill-card"><i class="fas fa-paper-plane"></i><span>Postman</span></div>
-    <div class="skill-card"><i class="fas fa-database"></i><span>MongoDB</span></div>
-    <div class="skill-card"><i class="fas fa-fire"></i><span>Firebase</span></div>
-    <div class="skill-card"><i class="fas fa-tools"></i><span>Appwrite</span></div>
-    <div class="skill-card"><i class="fab fa-git-alt"></i><span>Git & GitHub</span></div>
-    <div class="skill-card"><i class="fas fa-database"></i><span>MySQL</span></div>
-    <div class="skill-card"><i class="fas fa-paint-brush"></i><span>Figma</span></div>
-    <div class="skill-card"><i class="fas fa-code"></i><span>VS Code</span></div>
-    <div class="skill-card"><i class="fas fa-cloud"></i><span>Cloudinary</span></div>
-    <div class="skill-card"><i class="fab fa-wordpress"></i><span>WordPress</span></div>
-    <div class="skill-card"><i class="fas fa-terminal"></i><span>Putty</span></div>
+  <div class="section-head reveal">
+    <span class="eyebrow">Skills</span>
+    <h2>Technical toolkit</h2>
+    <p>Filter by category to see what I work with.</p>
+  </div>
+  <div class="chips reveal" id="skill-filters" role="group" aria-label="Filter skills">
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="chip" data-filter="lang" aria-pressed="false">Languages</button>
+    <button type="button" class="chip" data-filter="web" aria-pressed="false">Frontend &amp; Design</button>
+    <button type="button" class="chip" data-filter="backend" aria-pressed="false">Backend &amp; Data</button>
+    <button type="button" class="chip" data-filter="tools" aria-pressed="false">Tools</button>
+  </div>
+  <div class="skills-grid" data-stagger>
+    <div class="skill-card card" data-cat="lang"><i class="fab fa-python" aria-hidden="true"></i><span>Python</span></div>
+    <div class="skill-card card" data-cat="lang"><i class="fab fa-java" aria-hidden="true"></i><span>Java</span></div>
+    <div class="skill-card card" data-cat="lang"><i class="fas fa-c" aria-hidden="true"></i><span>C</span></div>
+    <div class="skill-card card" data-cat="lang"><i class="fas fa-cubes" aria-hidden="true"></i><span>C++</span></div>
+    <div class="skill-card card" data-cat="lang"><i class="fab fa-js" aria-hidden="true"></i><span>JavaScript</span></div>
+    <div class="skill-card card" data-cat="web"><i class="fab fa-html5" aria-hidden="true"></i><span>HTML</span></div>
+    <div class="skill-card card" data-cat="web"><i class="fab fa-css3-alt" aria-hidden="true"></i><span>CSS</span></div>
+    <div class="skill-card card" data-cat="web"><i class="fab fa-figma" aria-hidden="true"></i><span>Figma</span></div>
+    <div class="skill-card card" data-cat="web"><i class="fab fa-wordpress" aria-hidden="true"></i><span>WordPress</span></div>
+    <div class="skill-card card" data-cat="backend"><i class="fab fa-node-js" aria-hidden="true"></i><span>Node.js</span></div>
+    <div class="skill-card card" data-cat="backend"><i class="fas fa-server" aria-hidden="true"></i><span>Express.js</span></div>
+    <div class="skill-card card" data-cat="backend"><i class="fas fa-leaf" aria-hidden="true"></i><span>MongoDB</span></div>
+    <div class="skill-card card" data-cat="backend"><i class="fas fa-database" aria-hidden="true"></i><span>MySQL</span></div>
+    <div class="skill-card card" data-cat="backend"><i class="fas fa-fire" aria-hidden="true"></i><span>Firebase</span></div>
+    <div class="skill-card card" data-cat="backend"><i class="fas fa-layer-group" aria-hidden="true"></i><span>Appwrite</span></div>
+    <div class="skill-card card" data-cat="backend"><i class="fas fa-cloud" aria-hidden="true"></i><span>Cloudinary</span></div>
+    <div class="skill-card card" data-cat="tools"><i class="fab fa-git-alt" aria-hidden="true"></i><span>Git &amp; GitHub</span></div>
+    <div class="skill-card card" data-cat="tools"><i class="fas fa-paper-plane" aria-hidden="true"></i><span>Postman</span></div>
+    <div class="skill-card card" data-cat="tools"><i class="fas fa-code" aria-hidden="true"></i><span>VS Code</span></div>
+    <div class="skill-card card" data-cat="tools"><i class="fas fa-terminal" aria-hidden="true"></i><span>PuTTY</span></div>
   </div>
 </section>
 
 <section id="projects" class="section">
-  <h2>Projects</h2>
-  <div class="projects-grid">
-    <div class="project-card">
-      <div class="project-img"><img src="images/drive-nova.png" alt="Drive Nova Project Screenshot"></div>
+  <div class="section-head reveal">
+    <span class="eyebrow">Projects</span>
+    <h2>Things I&apos;ve built</h2>
+    <p>Live, deployed projects — filter by technology.</p>
+  </div>
+  <div class="chips reveal" id="project-filters" role="group" aria-label="Filter projects by technology">
+    <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="chip" data-filter="JavaScript" aria-pressed="false">JavaScript</button>
+    <button type="button" class="chip" data-filter="Node.js" aria-pressed="false">Node.js</button>
+    <button type="button" class="chip" data-filter="MongoDB" aria-pressed="false">MongoDB</button>
+    <button type="button" class="chip" data-filter="Python" aria-pressed="false">Python</button>
+    <button type="button" class="chip" data-filter="Appwrite" aria-pressed="false">Appwrite</button>
+  </div>
+
+  <div class="projects-grid" data-stagger>
+    <article class="project-card card">
+      <a class="project-img" data-fallback href="https://drivenova.onrender.com" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+        <img src="images/drive-nova.png" alt="" loading="lazy" decoding="async" />
+        <div class="project-fallback"><div class="fb-bar"><span></span><span></span><span></span></div><div class="fb-title">Drive Nova</div><div class="fb-host">drivenova.onrender.com</div></div>
+        <div class="project-overlay"><span>Open live <i class="fas fa-arrow-up-right-from-square"></i></span></div>
+      </a>
       <div class="project-content">
         <h3>Drive Nova</h3>
-        <p>Drive Nova is a full-stack web application that allows users to browse and book rental cars. Supports secure authentication, allowing only logged-in users to make bookings, with user data stored in MongoDB Atlas.</p>
+        <p>A full-stack app to browse and book rental cars. Secure authentication ensures only logged-in users can book, with user data stored in MongoDB Atlas.</p>
         <div class="project-tech"><span>Node.js</span><span>Express.js</span><span>MongoDB</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-        <a href="https://drivenova.onrender.com" class="btn btn-small" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> View Live Project</a>
+        <a href="https://drivenova.onrender.com" class="btn btn-small btn-ghost" target="_blank" rel="noopener noreferrer">View Live Project <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
       </div>
-    </div>
-    <div class="project-card">
-      <div class="project-img"><img src="images/secure-share.png" alt="Secure Share Project Screenshot"></div>
+    </article>
+
+    <article class="project-card card">
+      <a class="project-img" data-fallback href="https://secure-file-share.netlify.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+        <img src="images/secure-share.png" alt="" loading="lazy" decoding="async" />
+        <div class="project-fallback"><div class="fb-bar"><span></span><span></span><span></span></div><div class="fb-title">Secure Share</div><div class="fb-host">secure-file-share.netlify.app</div></div>
+        <div class="project-overlay"><span>Open live <i class="fas fa-arrow-up-right-from-square"></i></span></div>
+      </a>
       <div class="project-content">
         <h3>Secure Share</h3>
-        <p>Secure Share is your one-stop solution for private, fast and reliable file sharing. Users can upload and download files using a shareable Room ID, with a responsive interface designed for both desktop and mobile.</p>
+        <p>Private, fast and reliable file sharing. Upload and download files using a shareable Room ID, with a responsive interface for desktop and mobile.</p>
         <div class="project-tech"><span>HTML</span><span>CSS</span><span>Appwrite</span><span>JavaScript</span></div>
-        <a href="https://secure-file-share.netlify.app/" class="btn btn-small" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> View Live Project</a>
+        <a href="https://secure-file-share.netlify.app/" class="btn btn-small btn-ghost" target="_blank" rel="noopener noreferrer">View Live Project <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
       </div>
-    </div>
-    <div class="project-card">
-      <div class="project-img"><img src="images/password-generator.png" alt="Password Generator Screenshot"></div>
+    </article>
+
+    <article class="project-card card">
+      <a class="project-img" data-fallback href="https://securepassgenerator97.netlify.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+        <img src="images/password-generator.png" alt="" loading="lazy" decoding="async" />
+        <div class="project-fallback"><div class="fb-bar"><span></span><span></span><span></span></div><div class="fb-title">Password Generator</div><div class="fb-host">securepassgenerator97.netlify.app</div></div>
+        <div class="project-overlay"><span>Open live <i class="fas fa-arrow-up-right-from-square"></i></span></div>
+      </a>
       <div class="project-content">
         <h3>Password Generator</h3>
-        <p>A simple yet effective password generator built with HTML, CSS, and JavaScript, allowing users to create strong and random passwords based on selected criteria.</p>
+        <p>Create strong, random passwords based on selected criteria — simple, effective and built with vanilla web tech.</p>
         <div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-        <a href="https://securepassgenerator97.netlify.app/" class="btn btn-small" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> View Live Project</a>
+        <a href="https://securepassgenerator97.netlify.app/" class="btn btn-small btn-ghost" target="_blank" rel="noopener noreferrer">View Live Project <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
       </div>
-    </div>
-    <div class="project-card">
-      <div class="project-img"><img src="images/weather-app.png" alt="Weather App Screenshot"></div>
+    </article>
+
+    <article class="project-card card">
+      <a class="project-img" data-fallback href="https://weather-app-real.onrender.com/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+        <img src="images/weather-app.png" alt="" loading="lazy" decoding="async" />
+        <div class="project-fallback"><div class="fb-bar"><span></span><span></span><span></span></div><div class="fb-title">Weather App</div><div class="fb-host">weather-app-real.onrender.com</div></div>
+        <div class="project-overlay"><span>Open live <i class="fas fa-arrow-up-right-from-square"></i></span></div>
+      </a>
       <div class="project-content">
         <h3>Weather App</h3>
-        <p>Developed a responsive weather application using Python for the backend and HTML, CSS, and JavaScript for the frontend, providing real-time weather data and forecasts.</p>
+        <p>A responsive weather app with a Python backend and a web frontend, providing real-time weather data and forecasts.</p>
         <div class="project-tech"><span>Python</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-        <a href="https://weather-app-real.onrender.com/" class="btn btn-small" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> View Live Project</a>
+        <a href="https://weather-app-real.onrender.com/" class="btn btn-small btn-ghost" target="_blank" rel="noopener noreferrer">View Live Project <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
       </div>
-    </div>
-    <div class="project-card">
-      <div class="project-img"><img src="images/portfolio.png" alt="Personal Portfolio Website Screenshot"></div>
+    </article>
+
+    <article class="project-card card">
+      <a class="project-img" data-fallback href="https://priyanshu-singhportfolio.netlify.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+        <img src="images/portfolio.png" alt="" loading="lazy" decoding="async" />
+        <div class="project-fallback"><div class="fb-bar"><span></span><span></span><span></span></div><div class="fb-title">Portfolio</div><div class="fb-host">priyanshu-singhportfolio.netlify.app</div></div>
+        <div class="project-overlay"><span>Open live <i class="fas fa-arrow-up-right-from-square"></i></span></div>
+      </a>
       <div class="project-content">
         <h3>Personal Portfolio Website</h3>
-        <p>My personal portfolio website, showcasing my skills, projects, and work experience as a web developer and designer.</p>
+        <p>My personal portfolio showcasing skills, projects and work experience as a web developer and designer.</p>
         <div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-        <a href="https://priyanshu-singhportfolio.netlify.app/" class="btn btn-small" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> View Live Project</a>
+        <a href="https://priyanshu-singhportfolio.netlify.app/" class="btn btn-small btn-ghost" target="_blank" rel="noopener noreferrer">View Live Project <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
       </div>
-    </div>
-    <div class="project-card">
-      <div class="project-img"><img src="images/anime-website.png" alt="Anime Website Screenshot"></div>
+    </article>
+
+    <article class="project-card card">
+      <a class="project-img" data-fallback href="https://animeverse97.netlify.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+        <img src="images/anime-website.png" alt="" loading="lazy" decoding="async" />
+        <div class="project-fallback"><div class="fb-bar"><span></span><span></span><span></span></div><div class="fb-title">AnimeVerse</div><div class="fb-host">animeverse97.netlify.app</div></div>
+        <div class="project-overlay"><span>Open live <i class="fas fa-arrow-up-right-from-square"></i></span></div>
+      </a>
       <div class="project-content">
         <h3>Anime Website</h3>
-        <p>A visually appealing anime website designed using HTML and CSS, featuring a curated collection of anime series and information.</p>
+        <p>A visually rich anime website featuring a curated collection of series and information, designed with pure HTML and CSS.</p>
         <div class="project-tech"><span>HTML</span><span>CSS</span></div>
-        <a href="https://animeverse97.netlify.app/" class="btn btn-small" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> View Live Project</a>
+        <a href="https://animeverse97.netlify.app/" class="btn btn-small btn-ghost" target="_blank" rel="noopener noreferrer">View Live Project <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
       </div>
-    </div>
-    <div class="project-card">
-      <div class="project-img"><img src="images/calculator.png" alt="Calculator Screenshot"></div>
+    </article>
+
+    <article class="project-card card">
+      <a class="project-img" data-fallback href="https://calculatormadebypriyanshu.netlify.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+        <img src="images/calculator.png" alt="" loading="lazy" decoding="async" />
+        <div class="project-fallback"><div class="fb-bar"><span></span><span></span><span></span></div><div class="fb-title">Calculator</div><div class="fb-host">calculatormadebypriyanshu.netlify.app</div></div>
+        <div class="project-overlay"><span>Open live <i class="fas fa-arrow-up-right-from-square"></i></span></div>
+      </a>
       <div class="project-content">
         <h3>Calculator</h3>
-        <p>A functional web-based calculator developed using HTML, CSS, and JavaScript, capable of performing basic arithmetic operations.</p>
+        <p>A functional web calculator that performs basic arithmetic operations with a clean, tactile interface.</p>
         <div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-        <a href="https://calculatormadebypriyanshu.netlify.app/" class="btn btn-small" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> View Live Project</a>
+        <a href="https://calculatormadebypriyanshu.netlify.app/" class="btn btn-small btn-ghost" target="_blank" rel="noopener noreferrer">View Live Project <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
       </div>
-    </div>
-    <div class="project-card">
-      <div class="project-img"><img src="images/digital-clock.png" alt="Digital Clock Screenshot"></div>
+    </article>
+
+    <article class="project-card card">
+      <a class="project-img" data-fallback href="https://digitalclock97.netlify.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+        <img src="images/digital-clock.png" alt="" loading="lazy" decoding="async" />
+        <div class="project-fallback"><div class="fb-bar"><span></span><span></span><span></span></div><div class="fb-title">Digital Clock</div><div class="fb-host">digitalclock97.netlify.app</div></div>
+        <div class="project-overlay"><span>Open live <i class="fas fa-arrow-up-right-from-square"></i></span></div>
+      </a>
       <div class="project-content">
         <h3>Digital Clock</h3>
-        <p>A dynamic digital clock implemented with HTML, CSS, and JavaScript, displaying the current time in real-time with a clean and modern design.</p>
+        <p>A dynamic digital clock displaying the current time in real time with a clean, modern design.</p>
         <div class="project-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-        <a href="https://digitalclock97.netlify.app/" class="btn btn-small" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> View Live Project</a>
+        <a href="https://digitalclock97.netlify.app/" class="btn btn-small btn-ghost" target="_blank" rel="noopener noreferrer">View Live Project <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
       </div>
-    </div>
+    </article>
   </div>
+  <p class="empty-state" role="status">No projects match this filter yet.</p>
 </section>
 
 <section id="experience" class="section">
-  <h2>Work Experience</h2>
-  <div class="exp-grid">
-    <div class="exp-card">
-      <div class="exp-header">
-        <div class="exp-icon"><i class="fas fa-laptop-code"></i></div>
-        <div class="exp-title">
-          <h3>Codsoft</h3>
-          <p><strong>Web Development</strong></p>
-          <p class="exp-date">July 2025 – August 2025</p>
-        </div>
-      </div>
-      <ul>
-        <li><i class="fas fa-check"></i> Developed responsive web applications, including portfolio sites, calculators, and landing pages.</li>
-        <li><i class="fas fa-check"></i> Implemented algorithms to enhance application performance and improve user experience.</li>
-        <li><i class="fas fa-check"></i> Debugged and resolved complex issues across frontend and backend components.</li>
+  <div class="section-head reveal">
+    <span class="eyebrow">Experience</span>
+    <h2>Where I&apos;ve worked</h2>
+  </div>
+  <div class="timeline">
+    <span class="timeline-fill" aria-hidden="true"></span>
+    <article class="t-item card reveal">
+      <div class="t-head"><h3>Codsoft</h3><span class="t-date">Jul 2025 – Aug 2025</span></div>
+      <p class="t-sub">Web Development Intern</p>
+      <ul class="t-points">
+        <li><i class="fas fa-circle" aria-hidden="true"></i>Developed responsive web applications, including portfolio sites, calculators and landing pages.</li>
+        <li><i class="fas fa-circle" aria-hidden="true"></i>Implemented algorithms to enhance application performance and improve user experience.</li>
+        <li><i class="fas fa-circle" aria-hidden="true"></i>Debugged and resolved complex issues across frontend and backend components.</li>
       </ul>
-    </div>
-    <div class="exp-card">
-      <div class="exp-header">
-        <div class="exp-icon"><i class="fas fa-glasses"></i></div>
-        <div class="exp-title">
-          <h3>Lenskart</h3>
-          <p><strong>Freelance Infographics Designer</strong></p>
-          <p class="exp-date">Aug 2023 – Dec 2023</p>
-        </div>
-      </div>
-      <ul>
-        <li><i class="fas fa-check"></i> Collaborated with project teams to conceptualize visuals based on specific requirements.</li>
-        <li><i class="fas fa-check"></i> Created infographics and layouts using Adobe Photoshop and other design tools.</li>
-        <li><i class="fas fa-check"></i> Applied appropriate color schemes and layouts tailored to each project's needs.</li>
+    </article>
+    <article class="t-item card reveal">
+      <div class="t-head"><h3>Lenskart</h3><span class="t-date">Aug 2023 – Dec 2023</span></div>
+      <p class="t-sub">Freelance Infographics Designer</p>
+      <ul class="t-points">
+        <li><i class="fas fa-circle" aria-hidden="true"></i>Collaborated with project teams to conceptualize visuals based on specific requirements.</li>
+        <li><i class="fas fa-circle" aria-hidden="true"></i>Created infographics and layouts using Adobe Photoshop and other design tools.</li>
+        <li><i class="fas fa-circle" aria-hidden="true"></i>Applied color schemes and layouts tailored to each project&apos;s needs.</li>
       </ul>
-    </div>
+    </article>
   </div>
 </section>
 
 <section id="certifications" class="section">
-  <h2>Certifications</h2>
-  <div class="cert-grid">
-    <a href="https://skills.yourlearning.ibm.com/certificate/PLAN-7913EE1DB030" class="cert-card" target="_blank" rel="noopener noreferrer"><i class="fas fa-certificate"></i><span>Artificial Intelligence Fundamentals (IBM)</span></a>
-    <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/9PBTqmSxAf6zZTseP/udmxiyHeqYQLkTPvf_9PBTqmSxAf6zZTseP_HyQchPeMQJ7T7PLbR_1752924935493_completion_certificate.pdf" class="cert-card" target="_blank" rel="noopener noreferrer"><i class="fas fa-certificate"></i><span>Deloitte Australia - Job Simulation</span></a>
-    <a href="https://files.codingninjas.in/certi_image751404e4c3d37cf50fffc9f871a88d2fdcc57f.jpg" class="cert-card" target="_blank" rel="noopener noreferrer"><i class="fas fa-certificate"></i><span>Data Structures & Algorithms</span></a>
-    <a href="https://www.sololearn.com/certificates/CC-UC3T2IBF" class="cert-card" target="_blank" rel="noopener noreferrer"><i class="fas fa-certificate"></i><span>Python</span></a>
-    <a href="https://www.hackerrank.com/certificates/iframe/d30b3544010e" class="cert-card" target="_blank" rel="noopener noreferrer"><i class="fas fa-certificate"></i><span>Java</span></a>
-    <a href="https://drive.google.com/file/d/1-8oCKfaK61Mt-mq0-gZu1GjhGZv2rWNm/view" class="cert-card" target="_blank" rel="noopener noreferrer"><i class="fas fa-certificate"></i><span>Web Fundamentals</span></a>
-    <a href="https://www.hackerrank.com/certificates/iframe/35b5ef8916ef" class="cert-card" target="_blank" rel="noopener noreferrer"><i class="fas fa-certificate"></i><span>SQL</span></a>
-    <a href="https://www.hackerrank.com/certificates/iframe/c88ac0b02644" class="cert-card" target="_blank" rel="noopener noreferrer"><i class="fas fa-certificate"></i><span>JavaScript</span></a>
-    <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/mfxGwGDp6WkQmtmTf/vcKAB5yYAgvemepGQ_mfxGwGDp6WkQmtmTf_HyQchPeMQJ7T7PLbR_1756720554032_completion_certificate.pdf" class="cert-card" target="_blank" rel="noopener noreferrer"><i class="fas fa-certificate"></i><span>Cybersecurity</span></a>
-    <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/ifobHAoMjQs9s6bKS/gMTdCXwDdLYoXZ3wG_ifobHAoMjQs9s6bKS_HyQchPeMQJ7T7PLbR_1756642813033_completion_certificate.pdf" class="cert-card" target="_blank" rel="noopener noreferrer"><i class="fas fa-certificate"></i><span>GenAI Powered Data Analytics</span></a>
+  <div class="section-head reveal">
+    <span class="eyebrow">Certifications</span>
+    <h2>Verified learning</h2>
+    <p>Click any certificate to view the credential.</p>
+  </div>
+  <div class="cert-grid" data-stagger>
+    <a href="https://skills.yourlearning.ibm.com/certificate/PLAN-7913EE1DB030" class="cert-card card" target="_blank" rel="noopener noreferrer"><span class="cert-icon"><i class="fas fa-certificate" aria-hidden="true"></i></span><span class="cert-name">Artificial Intelligence (IBM)</span><i class="fas fa-arrow-up-right-from-square cert-go" aria-hidden="true"></i></a>
+    <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/9PBTqmSxAf6zZTseP/udmxiyHeqYQLkTPvf_9PBTqmSxAf6zZTseP_HyQchPeMQJ7T7PLbR_1752924935493_completion_certificate.pdf" class="cert-card card" target="_blank" rel="noopener noreferrer"><span class="cert-icon"><i class="fas fa-certificate" aria-hidden="true"></i></span><span class="cert-name">Deloitte Australia</span><i class="fas fa-arrow-up-right-from-square cert-go" aria-hidden="true"></i></a>
+    <a href="https://files.codingninjas.in/certi_image751404e4c3d37cf50fffc9f871a88d2fdcc57f.jpg" class="cert-card card" target="_blank" rel="noopener noreferrer"><span class="cert-icon"><i class="fas fa-certificate" aria-hidden="true"></i></span><span class="cert-name">Data Structures &amp; Algorithms</span><i class="fas fa-arrow-up-right-from-square cert-go" aria-hidden="true"></i></a>
+    <a href="https://www.sololearn.com/certificates/CC-UC3T2IBF" class="cert-card card" target="_blank" rel="noopener noreferrer"><span class="cert-icon"><i class="fas fa-certificate" aria-hidden="true"></i></span><span class="cert-name">Python</span><i class="fas fa-arrow-up-right-from-square cert-go" aria-hidden="true"></i></a>
+    <a href="https://www.hackerrank.com/certificates/iframe/d30b3544010e" class="cert-card card" target="_blank" rel="noopener noreferrer"><span class="cert-icon"><i class="fas fa-certificate" aria-hidden="true"></i></span><span class="cert-name">Java</span><i class="fas fa-arrow-up-right-from-square cert-go" aria-hidden="true"></i></a>
+    <a href="https://drive.google.com/file/d/1-8oCKfaK61Mt-mq0-gZu1GjhGZv2rWNm/view" class="cert-card card" target="_blank" rel="noopener noreferrer"><span class="cert-icon"><i class="fas fa-certificate" aria-hidden="true"></i></span><span class="cert-name">Web Fundamentals</span><i class="fas fa-arrow-up-right-from-square cert-go" aria-hidden="true"></i></a>
+    <a href="https://www.hackerrank.com/certificates/iframe/35b5ef8916ef" class="cert-card card" target="_blank" rel="noopener noreferrer"><span class="cert-icon"><i class="fas fa-certificate" aria-hidden="true"></i></span><span class="cert-name">SQL</span><i class="fas fa-arrow-up-right-from-square cert-go" aria-hidden="true"></i></a>
+    <a href="https://www.hackerrank.com/certificates/iframe/c88ac0b02644" class="cert-card card" target="_blank" rel="noopener noreferrer"><span class="cert-icon"><i class="fas fa-certificate" aria-hidden="true"></i></span><span class="cert-name">JavaScript</span><i class="fas fa-arrow-up-right-from-square cert-go" aria-hidden="true"></i></a>
+    <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/mfxGwGDp6WkQmtmTf/vcKAB5yYAgvemepGQ_mfxGwGDp6WkQmtmTf_HyQchPeMQJ7T7PLbR_1756720554032_completion_certificate.pdf" class="cert-card card" target="_blank" rel="noopener noreferrer"><span class="cert-icon"><i class="fas fa-certificate" aria-hidden="true"></i></span><span class="cert-name">Cybersecurity</span><i class="fas fa-arrow-up-right-from-square cert-go" aria-hidden="true"></i></a>
+    <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/ifobHAoMjQs9s6bKS/gMTdCXwDdLYoXZ3wG_ifobHAoMjQs9s6bKS_HyQchPeMQJ7T7PLbR_1756642813033_completion_certificate.pdf" class="cert-card card" target="_blank" rel="noopener noreferrer"><span class="cert-icon"><i class="fas fa-certificate" aria-hidden="true"></i></span><span class="cert-name">GenAI Powered Data Analytics</span><i class="fas fa-arrow-up-right-from-square cert-go" aria-hidden="true"></i></a>
   </div>
 </section>
 
 <section id="contact" class="section">
-  <h2>Contact Me</h2>
+  <div class="section-head reveal">
+    <span class="eyebrow">Contact</span>
+    <h2>Let&apos;s build something together</h2>
+    <p>Have a role, a project or just a question? I usually reply within a day.</p>
+  </div>
   <div class="contact-wrapper">
-    <div class="contact-info">
-      <div class="contact-card"><i class="fas fa-envelope"></i><a href="mailto:priyanshusingh.corp@gmail.com">priyanshusingh.corp@gmail.com</a></div>
-      <div class="contact-card"><i class="fas fa-phone"></i><a href="tel:+918700638137">+91-8700638137</a></div>
-      <div class="contact-card"><i class="fab fa-linkedin"></i><a href="https://linkedin.com/in/priyanshu-singh-747725355" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></div>
-      <div class="contact-card"><i class="fab fa-whatsapp whatsapp-icon"></i><a href="https://wa.me/918700638137/" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></div>
+    <div class="contact-info" data-stagger>
+      <div class="contact-card card">
+        <i class="fas fa-envelope" aria-hidden="true"></i>
+        <div class="c-text"><span class="c-label">Email</span><a class="c-value" href="mailto:priyanshusingh.corp@gmail.com">priyanshusingh.corp@gmail.com</a></div>
+        <button type="button" class="copy-btn" data-copy="priyanshusingh.corp@gmail.com" aria-label="Copy email address"><i class="far fa-copy" aria-hidden="true"></i></button>
+      </div>
+      <div class="contact-card card">
+        <i class="fas fa-phone" aria-hidden="true"></i>
+        <div class="c-text"><span class="c-label">Phone</span><a class="c-value" href="tel:+918700638137">+91-8700638137</a></div>
+        <button type="button" class="copy-btn" data-copy="+918700638137" aria-label="Copy phone number"><i class="far fa-copy" aria-hidden="true"></i></button>
+      </div>
+      <div class="contact-card card">
+        <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+        <div class="c-text"><span class="c-label">LinkedIn</span><a class="c-value" href="https://linkedin.com/in/priyanshu-singh-747725355" target="_blank" rel="noopener noreferrer">View profile</a></div>
+      </div>
+      <div class="contact-card card">
+        <i class="fab fa-whatsapp whatsapp-icon" aria-hidden="true"></i>
+        <div class="c-text"><span class="c-label">WhatsApp</span><a class="c-value" href="https://wa.me/918700638137/" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></div>
+      </div>
     </div>
-    <form class="contact-form" id="contact-form">
-      <div class="form-group"><input type="text" name="name" placeholder="Your Name" required></div>
-      <div class="form-group"><input type="email" name="email" placeholder="Your Email" required></div>
-      <div class="form-group"><input type="text" name="subject" placeholder="Subject"></div>
-      <div class="form-group"><textarea name="message" placeholder="Your Message" required></textarea></div>
-      <button type="submit" class="btn">Send Message</button>
+
+    <form class="contact-form card reveal" id="contact-form" novalidate>
+      <div class="form-row">
+        <div class="field">
+          <input type="text" id="f-name" name="name" placeholder=" " required maxlength="100" autocomplete="name" aria-describedby="err-name" />
+          <label for="f-name">Your name</label>
+          <span class="field-error" id="err-name">Please enter your name.</span>
+        </div>
+        <div class="field">
+          <input type="email" id="f-email" name="email" placeholder=" " required maxlength="254" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" autocomplete="email" aria-describedby="err-email" />
+          <label for="f-email">Your email</label>
+          <span class="field-error" id="err-email">Please enter a valid email.</span>
+        </div>
+      </div>
+      <div class="field">
+        <input type="text" id="f-subject" name="subject" placeholder=" " maxlength="150" />
+        <label for="f-subject">Subject (optional)</label>
+      </div>
+      <div class="field">
+        <textarea id="f-message" name="message" placeholder=" " required minlength="10" maxlength="1000" aria-describedby="err-message"></textarea>
+        <label for="f-message">Your message</label>
+        <span class="char-count" aria-hidden="true">0/1000</span>
+        <span class="field-error" id="err-message">Message should be at least 10 characters.</span>
+      </div>
+      <!-- honeypot: real people never see this, bots fill it in -->
+      <div class="hp" aria-hidden="true">
+        <label for="f-website">Leave this empty</label>
+        <input type="text" id="f-website" name="_gotcha" tabindex="-1" autocomplete="off" />
+      </div>
+      <button type="submit" class="btn">
+        <span class="spinner" aria-hidden="true"></span>
+        <i class="fas fa-paper-plane btn-icon" aria-hidden="true"></i>
+        <span class="btn-label">Send Message</span>
+      </button>
     </form>
-    <div id="thank-you-popup">✅ Thank you! Your message has been sent.</div>
   </div>
 </section>
 
 <section id="resume" class="section">
-  <h2>My Resume</h2>
-  <p>You can view or download my resume below:</p>
-  <div class="resume-buttons">
-    <a href="Priyanshu Singh Resume.pdf" class="btn" target="_blank" rel="noopener noreferrer">
-      <i class="fas fa-eye"></i> View Resume
-    </a>
-    <a href="Priyanshu Singh Resume.pdf" class="btn" download>
-      <i class="fas fa-download"></i> Download Resume
-    </a>
+  <div class="resume-card card reveal">
+    <div>
+      <h2>My resume</h2>
+      <p>View or download a copy of my latest resume.</p>
+    </div>
+    <div class="resume-buttons">
+      <a href="Priyanshu%20Singh%20Resume.pdf" class="btn" target="_blank" rel="noopener noreferrer"><i class="fas fa-eye" aria-hidden="true"></i> View Resume</a>
+      <a href="Priyanshu%20Singh%20Resume.pdf" class="btn btn-ghost" download><i class="fas fa-download" aria-hidden="true"></i> Download</a>
+    </div>
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="footer-content">
-    <div class="footer-links">
-      <a href="#hero">Home</a>
+    <nav class="footer-links" aria-label="Footer">
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
-    </div>
+    </nav>
     <div class="footer-social">
-      <a href="https://linkedin.com/in/priyanshu-singh-747725355" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
-      <a href="tel:+918700638137"><i class="fas fa-phone-alt icon-lg"></i></a>
-      <a href="mailto:priyanshusingh.corp@gmail.com"><i class="fas fa-envelope"></i></a>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; <span id="current-year">2026</span> Priyanshu Singh | All rights reserved</p>
+      <a class="icon-btn" href="https://linkedin.com/in/priyanshu-singh-747725355" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+      <a class="icon-btn" href="tel:+918700638137" aria-label="Phone"><i class="fas fa-phone" aria-hidden="true"></i></a>
+      <a class="icon-btn" href="mailto:priyanshusingh.corp@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
     </div>
   </div>
+  <p class="copyright">&copy; <span id="current-year">2026</span> Priyanshu Singh. All rights reserved.</p>
 </footer>
 
-<script src="script.js"></script>
+<button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./script.js"></script>
 </body>
 </html>
