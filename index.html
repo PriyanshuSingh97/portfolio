@@ -37,12 +37,10 @@
 
 <header>
   <nav class="navbar" aria-label="Primary">
-    <a href="#hero" class="nav-brand" aria-label="Priyanshu Singh, back to top">
-      <span class="brand-mark" aria-hidden="true">PS</span>
-      <span>Priyanshu Singh</span>
-    </a>
+    <a href="#hero" class="nav-brand" aria-label="Priyanshu Singh, back to top">Priyanshu<span aria-hidden="true">.</span></a>
 
     <ul id="nav-ul" class="nav-links">
+      <li><a href="#hero">Home</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -101,8 +99,46 @@
 <section id="about" class="section">
   <div class="about-wrapper">
     <div class="profile-frame reveal" data-fallback>
+      <!-- decoration behind the photo -->
+      <span class="stage-glow" aria-hidden="true"></span>
+      <span class="stage-orbit" aria-hidden="true"></span>
+
       <img src="images/Priyanshu%20Singh.jpeg" alt="Portrait of Priyanshu Singh" class="profile-img" width="800" height="1000" decoding="async" />
       <div class="profile-fallback" aria-hidden="true">PS</div>
+
+      <span class="sparkle sp-1" aria-hidden="true"></span>
+      <span class="sparkle sp-2" aria-hidden="true"></span>
+      <span class="sparkle sp-3" aria-hidden="true"></span>
+
+      <!-- floating chips: drag them, tap them, or tap the photo -->
+      <button type="button" class="float-chip" data-tech="JavaScript" aria-haspopup="true" aria-expanded="false" aria-controls="chip-pop" style="--top:4%;--left:-16%;--depth:18;--bob:6s;--delay:-1s">
+        <span class="chip-body glass"><i class="fab fa-js" aria-hidden="true"></i>JavaScript</span>
+      </button>
+      <button type="button" class="float-chip" data-tech="Express.js" data-label="Express" aria-haspopup="true" aria-expanded="false" aria-controls="chip-pop" style="--top:13%;--right:-12%;--depth:12;--bob:7s;--delay:-3s">
+        <span class="chip-body glass"><i class="fas fa-server" aria-hidden="true"></i>Express</span>
+      </button>
+      <button type="button" class="float-chip" data-tech="Java" aria-haspopup="true" aria-expanded="false" aria-controls="chip-pop" style="--top:40%;--left:-20%;--depth:10;--bob:5.5s;--delay:-2s">
+        <span class="chip-body glass"><i class="fab fa-java" aria-hidden="true"></i>Java</span>
+      </button>
+      <button type="button" class="float-chip" data-tech="Node.js" aria-haspopup="true" aria-expanded="false" aria-controls="chip-pop" style="--top:45%;--right:-18%;--depth:22;--bob:6.5s;--delay:-3.5s">
+        <span class="chip-body glass"><i class="fab fa-node-js" aria-hidden="true"></i>Node.js</span>
+      </button>
+      <button type="button" class="float-chip" data-tech="MongoDB" aria-haspopup="true" aria-expanded="false" aria-controls="chip-pop" style="--bottom:15%;--left:-14%;--depth:16;--bob:7.5s;--delay:-5s">
+        <span class="chip-body glass"><i class="fas fa-database" aria-hidden="true"></i>MongoDB</span>
+      </button>
+      <button type="button" class="float-chip" data-tech="Python" aria-haspopup="true" aria-expanded="false" aria-controls="chip-pop" style="--bottom:21%;--right:-12%;--depth:14;--bob:6s;--delay:-4s">
+        <span class="chip-body glass"><i class="fab fa-python" aria-hidden="true"></i>Python</span>
+      </button>
+      <button type="button" class="float-chip chip-live" data-label="Open to work" data-text="Open to full-time roles. Let's build something together." aria-haspopup="true" aria-expanded="false" aria-controls="chip-pop" style="--bottom:-6%;--left:24%;--depth:24;--bob:5s;--delay:-1.5s">
+        <span class="chip-body glass"><span class="live-dot" aria-hidden="true"></span>Open to work</span>
+      </button>
+
+      <!-- little bubble that opens when a chip is tapped (filled in by script.js) -->
+      <div class="chip-pop glass" id="chip-pop" role="status" aria-live="polite">
+        <p class="pop-title"></p>
+        <p class="pop-text"></p>
+        <button type="button" class="pop-btn"></button>
+      </div>
     </div>
     <div class="about-text">
       <div class="section-head reveal">

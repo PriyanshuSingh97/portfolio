@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const themeToggle = document.getElementById('theme-toggle');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-  const themeColors = { light: '#f5f6f8', dark: '#0b1020' };
+  const themeColors = { light: '#f5f6f8', dark: '#0a0a0a' };
 
   const applyTheme = (theme) => {
     root.setAttribute('data-theme', theme);
@@ -317,6 +317,222 @@ document.addEventListener('DOMContentLoaded', () => {
     emptySel: '.empty-state',
   });
 
+  // Floating photo stage (About section)
+  const stage = document.querySelector('.profile-frame');
+  const chips = stage ? [...stage.querySelectorAll('.float-chip')] : [];
+  const pop = document.getElementById('chip-pop');
+
+  if (stage && chips.length && pop) {
+    const popTitle = pop.querySelector('.pop-title');
+    const popText = pop.querySelector('.pop-text');
+    const popBtn = pop.querySelector('.pop-btn');
+    const projectCards = [...document.querySelectorAll('.project-card')];
+    const clamp = (n, min, max) => Math.min(Math.max(n, min), max);
+    const goTo = (id) => {
+      document.getElementById(id)?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    };
+
+    // how many project cards list this tech
+    const projectsUsing = (tech) => projectCards.filter((card) =>
+      [...card.querySelectorAll('.project-tech span')].some((s) => s.textContent.trim() === tech)
+    ).length;
+
+    // bubble that opens when a chip is tapped
+    let openChip = null;
+    let popAction = null;
+
+    const closePop = () => {
+      pop.classList.remove('open');
+      if (openChip) {
+        openChip.classList.remove('is-active');
+        openChip.setAttribute('aria-expanded', 'false');
+      }
+      openChip = null;
+    };
+
+    const placePop = (chip) => {
+      const frame = stage.getBoundingClientRect();
+      const c = chip.getBoundingClientRect();
+      const w = pop.offsetWidth;
+      const h = pop.offsetHeight;
+      // centre it under the chip but keep it inside the screen
+      const left = clamp(c.left + c.width / 2 - w / 2, 8, window.innerWidth - w - 8);
+      let top = c.bottom + 10;
+      if (top + h > window.innerHeight - 8 && c.top - h - 10 > 8) top = c.top - h - 10; // flip above
+      pop.style.left = `${left - frame.left}px`;
+      pop.style.top = `${top - frame.top}px`;
+    };
+
+    const openPop = (chip) => {
+      if (openChip === chip) { closePop(); return; }
+      closePop();
+
+      if (chip.dataset.tech) {
+        const tech = chip.dataset.tech;
+        const count = projectsUsing(tech);
+        popTitle.textContent = chip.dataset.label || tech;
+        if (count > 0) {
+          popText.textContent = `Used in ${count} of ${projectCards.length} projects.`;
+          popBtn.textContent = 'View projects';
+          popAction = () => {
+            // use the project filter if there is one for this tech
+            const filterChip = [...document.querySelectorAll('#project-filters .chip')].find((c) => c.dataset.filter === tech);
+            filterChip?.click();
+            goTo('projects');
+          };
+        } else {
+          popText.textContent = 'Part of my toolkit. Have a look at the skills section.';
+          popBtn.textContent = 'See skills';
+          popAction = () => goTo('skills');
+        }
+      } else {
+        popTitle.textContent = chip.dataset.label;
+        popText.textContent = chip.dataset.text;
+        popBtn.textContent = 'Contact me';
+        popAction = () => goTo('contact');
+      }
+
+      openChip = chip;
+      chip.classList.add('is-active');
+      chip.setAttribute('aria-expanded', 'true');
+      pop.classList.add('open');
+      placePop(chip);
+
+      // little ring pulse on the chip
+      chip.classList.remove('pulse');
+      void chip.offsetWidth;
+      chip.classList.add('pulse');
+    };
+
+    popBtn.addEventListener('click', () => {
+      const action = popAction;
+      closePop();
+      action?.();
+    });
+
+    document.addEventListener('pointerdown', (e) => {
+      if (openChip && !e.target.closest('.float-chip') && !e.target.closest('#chip-pop')) closePop();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && openChip) {
+        const chip = openChip;
+        closePop();
+        chip.focus();
+      }
+    });
+    window.addEventListener('resize', closePop);
+
+    // tilt / parallax (mouse hover, or a finger dragging over the photo)
+    let tiltFrame = 0;
+    const setTilt = (x, y) => {
+      stage.style.setProperty('--px', x.toFixed(3));
+      stage.style.setProperty('--py', y.toFixed(3));
+    };
+    const resetTilt = () => {
+      cancelAnimationFrame(tiltFrame);
+      stage.classList.remove('is-tilting');
+      setTilt(0, 0);
+    };
+
+    if (!prefersReducedMotion) {
+      stage.addEventListener('pointermove', (e) => {
+        const r = stage.getBoundingClientRect();
+        const x = clamp(((e.clientX - r.left) / r.width - 0.5) * 2, -1.2, 1.2);
+        const y = clamp(((e.clientY - r.top) / r.height - 0.5) * 2, -1.2, 1.2);
+        cancelAnimationFrame(tiltFrame);
+        tiltFrame = requestAnimationFrame(() => {
+          stage.classList.add('is-tilting');
+          setTilt(x, y);
+        });
+      });
+      stage.addEventListener('pointerleave', resetTilt);
+      stage.addEventListener('pointercancel', resetTilt);
+      stage.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') resetTilt(); });
+    }
+
+    // drag the chips around, they spring back when let go
+    let lastDragEnd = 0;
+    chips.forEach((chip) => {
+      let startX = 0;
+      let startY = 0;
+      let down = false;
+      let moved = false;
+
+      chip.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        down = true;
+        moved = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        chip.setPointerCapture(e.pointerId);
+      });
+
+      chip.addEventListener('pointermove', (e) => {
+        if (!down) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (!moved) {
+          if (Math.hypot(dx, dy) < 6) return; // still just a tap
+          moved = true;
+          closePop();
+          chip.classList.add('is-dragging');
+        }
+        chip.style.setProperty('--dx', `${clamp(dx, -260, 260)}px`);
+        chip.style.setProperty('--dy', `${clamp(dy, -260, 260)}px`);
+      });
+
+      const release = () => {
+        if (!down) return;
+        down = false;
+        if (moved) lastDragEnd = Date.now();
+        chip.classList.remove('is-dragging');
+        chip.style.removeProperty('--dx');
+        chip.style.removeProperty('--dy');
+      };
+      chip.addEventListener('pointerup', release);
+      chip.addEventListener('pointercancel', release);
+
+      // click covers mouse, touch and keyboard (Enter / Space) taps
+      chip.addEventListener('click', () => {
+        if (Date.now() - lastDragEnd < 350) return; // that "click" was just the end of a drag
+        openPop(chip);
+      });
+    });
+
+    // tap the photo: chips scatter and fly back, photo does a little bounce
+    stage.addEventListener('click', (e) => {
+      if (e.target.closest('.float-chip') || e.target.closest('#chip-pop')) return;
+      closePop();
+
+      stage.classList.remove('boing');
+      void stage.offsetWidth;
+      stage.classList.add('boing');
+      setTimeout(() => stage.classList.remove('boing'), 600);
+
+      if (prefersReducedMotion) return;
+      const f = stage.getBoundingClientRect();
+      const cx = f.left + f.width / 2;
+      const cy = f.top + f.height / 2;
+      chips.forEach((chip) => {
+        const r = chip.getBoundingClientRect();
+        const vx = r.left + r.width / 2 - cx;
+        const vy = r.top + r.height / 2 - cy;
+        const len = Math.hypot(vx, vy) || 1;
+        const push = 40 + Math.random() * 30;
+        chip.classList.add('is-flung');
+        chip.style.setProperty('--dx', `${(vx / len) * push}px`);
+        chip.style.setProperty('--dy', `${(vy / len) * push}px`);
+      });
+      setTimeout(() => {
+        chips.forEach((chip) => {
+          chip.classList.remove('is-flung');
+          chip.style.removeProperty('--dx');
+          chip.style.removeProperty('--dy');
+        });
+      }, 240);
+    });
+  }
+
   // Tilt effects (mouse only)
   if (finePointer && !prefersReducedMotion) {
     const addTilt = (el, strength) => {
@@ -414,7 +630,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (honeypot && honeypot.value) {
         form.reset();
         updateCount();
-        showToast("Thanks! Your message has been sent. I'll reply soon.");
+        showToast("Thank you! Your message has been sent.");
         return;
       }
 
@@ -448,7 +664,7 @@ document.addEventListener('DOMContentLoaded', () => {
           input.removeAttribute('aria-invalid');
         });
         updateCount();
-        showToast("Thanks! Your message has been sent. I'll reply soon.");
+        showToast("Thank you! Your message has been sent.");
       } catch {
         showToast('Something went wrong. Please try again or email me directly.', 'error');
       } finally {
